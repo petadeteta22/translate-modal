@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>TranslateModal</AssemblyName>
+    <RootNamespace>PetaTranslator</RootNamespace>
+    <StartupObject>PetaTranslator.App</StartupObject>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <ApplicationIcon>Assets\chibi-translate.ico</ApplicationIcon>
+    <Version>1.2.0</Version>
+    <Product>Translate Modal</Product>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" />
+    <Resource Include="Assets\chibi-translate.png" />
+    <Resource Include="Assets\chibi-translate-off.png" />
+    <Resource Include="Assets\chibi-translate.ico" />
+  </ItemGroup>
+</Project>

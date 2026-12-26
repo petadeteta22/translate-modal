@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Translate Modal — Tradutor leve para Discord, WhatsApp e Facebook</title>
+  <meta name="description" content="Utilitário gratuito para Windows 10/11 que traduz mensagens no Discord, WhatsApp e Facebook ao apertar Enter. Sem conta, sem chave de API, ganchos só dentro do chat." />
+  <meta name="theme-color" content="#090c12" />
+
+  <link rel="canonical" href="https://translate.legendclient.com.br/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://translate.legendclient.com.br/" />
+  <meta property="og:title" content="Translate Modal — Tradutor leve para Windows" />
+  <meta property="og:description" content="Escreva no seu idioma e envie traduzido no Discord, WhatsApp e Facebook apertando Enter." />
+  <meta property="og:image" content="https://translate.legendclient.com.br/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Translate Modal — Tradutor leve para Windows" />
+  <meta name="twitter:description" content="Escreva no seu idioma e envie traduzido no Discord, WhatsApp e Facebook apertando Enter." />
+
+  <link rel="icon" href="assets/chibi-translate.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="assets/chibi-translate.png" />
+  <link rel="apple-touch-icon" href="assets/chibi-translate.png" />
+  <link rel="preload" as="font" href="fonts/jakarta-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="assets/app-hero-pt.webp" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="estilo.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Translate Modal",
+    "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+    "applicationCategory": "UtilitiesApplication",
+    "softwareVersion": "1.2.0",
+    "inLanguage": ["pt-BR", "en-US", "es-419", "tr-TR"],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Peta Legend", "url": "https://legendclient.com.br" }
+  }
+  </script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link" data-i18n="skip">Ir para o conteúdo</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand">
+        <img src="assets/chibi-translate.png" alt="" width="26" height="26" />
+        <span>Translate Modal</span>
+      </a>
+
+      <nav class="nav" aria-label="Menu">
+        <a href="#na-pratica" data-i18n="nav_steps">Como usar</a>
+        <a href="#atalhos" data-i18n="nav_keys">Atalhos</a>
+        <a href="#download" data-i18n="nav_download">Download</a>
+      </nav>
+
+      <div class="topbar-right">
+        <a href="#download" id="headerCta" class="header-cta" data-i18n="header_cta">Baixar</a>
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+          <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div id="top"></div>
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow"><span class="dot-live" aria-hidden="true"></span><span data-i18n="eyebrow">Windows 10/11 · v1.2.0</span></p>
+          <h1>
+            <span data-i18n="h1_a">Escreva no seu idioma.</span>
+            <span data-i18n="h1_b">Envie no deles.</span>
+          </h1>
+          <p class="hero-lead" data-i18n="hero_lead">Traduz o que você digita no Discord, WhatsApp e Facebook ao apertar Enter. Para ler respostas, selecione o texto ou aperte F4.</p>
+
+          <div class="hero-actions">
+            <a href="#download" class="btn-solid" data-i18n="cta_download">Baixar para Windows</a>
+            <a href="#passos" class="link-quiet" data-i18n="cta_how">Como funciona</a>
+          </div>
+
+          <p class="hero-meta" data-i18n="hero_meta">Grátis · Sem conta · Sem chave de API · 67 MB</p>
+        </div>
+
+        <figure class="hero-shot">
+          <div class="stage-backdrop">
+            <div class="stage-window">
+              <img id="heroShotImg" src="assets/app-hero-pt.webp" width="416" height="420" alt="Janela real do Translate Modal 1.2.0 em português" fetchpriority="high" />
+            </div>
+            <img id="stageBadgeImg" class="stage-badge" src="assets/badge-on-pt.webp" width="58" height="28" alt="Indicador verde ligado no canto do chat" />
+          </div>
+          <figcaption class="shot-caption" data-i18n="shot_caption">Janela real do Translate Modal 1.2.0 com tradução ao vivo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="na-pratica">
+      <div class="wrap">
+        <div class="proof-head">
+          <div>
+            <h2 class="section-title" data-i18n="proof_title">Na prática, sem sair do chat</h2>
+            <p class="section-sub" data-i18n="proof_sub">Veja como o envio automático no Enter e a leitura de mensagens funcionam lado a lado.</p>
+          </div>
+
+          <div class="seg-tabs" role="tablist" aria-label="Demonstração">
+            <button type="button" role="tab" aria-selected="true" data-tab="send" data-i18n="tab_send">Enviar com Enter</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="read" data-i18n="tab_read">Ler mensagem</button>
+          </div>
+        </div>
+
+        <div class="proof-grid">
+          <div class="chat-stage">
+            <div class="chat-chrome">
+              <span class="chat-chrome-ch"><span>#</span> chat-geral</span>
+              <span>Discord</span>
+            </div>
+
+            <!-- Tab 1: Sending with Enter -->
+            <div id="panelSend" class="chat-panel" role="tabpanel">
+              <div class="chat-line">
+                <div class="chat-avatar" aria-hidden="true">M</div>
+                <div>
+                  <div class="chat-author"><span id="sendIncomingAuthor">Mehmet</span> <span class="chat-time">21:14</span></div>
+                  <p id="sendIncomingText" class="chat-msg">Akşam oyuna girecek misin dostum?</p>
+                </div>
+              </div>
+
+              <div id="sendSentRow" class="chat-line" hidden>
+                <div class="chat-avatar you" aria-hidden="true">P</div>
+                <div>
+                  <div class="chat-author"><span id="sendYouAuthor">Você</span> <span class="chat-time">21:15</span><span id="sendOutTag" class="sent-tag">TR · traduzido automático</span></div>
+                  <p id="sendOutText" class="chat-msg translated"></p>
+                </div>
+              </div>
+
+              <div class="send-bar">
+                <span id="sendBarText" class="send-text">E aí, bora jogar hoje à noite?</span>
+                <button id="sendActionBtn" type="button" class="send-btn" data-i18n="send_press">Apertar Enter ↵</button>
+              </div>
+            </div>
+
+            <!-- Tab 2: Reading with Selection / F4 -->
+            <div id="panelRead" class="chat-panel" role="tabpanel" hidden>
+              <div class="chat-line">
+                <div class="chat-avatar" aria-hidden="true">M</div>
+                <div>
+                  <div class="chat-author"><span id="readIncomingAuthor">Mehmet</span> <span class="chat-time">21:14</span></div>
+                  <div class="chat-text-row">
+                    <span id="readIncomingText" class="chat-selected">Akşam oyuna girecek misin dostum?</span>
+                    <img id="selPillImg" class="sel-pill-img" src="assets/sel-pill-pt.webp" width="87" height="36" alt="Botão flutuante Traduzir" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+              <img id="bubbleImg" class="bubble-img" src="assets/bubble-read-pt.webp" width="390" height="72" alt="Bolha real com tradução da mensagem" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="corner-stage">
+            <div>
+              <h3 data-i18n="corner_title">Indicador no canto do chat</h3>
+              <p data-i18n="corner_desc">Mostra o idioma ativo e se o Enter automático está ligado. Arraste para qualquer canto.</p>
+            </div>
+            <div class="badge-pair">
+              <div class="badge-item">
+                <span data-i18n="badge_on_label">Automático ligado</span>
+                <img id="badgeOnImg" src="assets/badge-on-pt.webp" width="58" height="28" alt="Indicador verde ligado no canto do chat" loading="lazy" />
+              </div>
+              <div class="badge-item">
+                <span data-i18n="badge_off_label">Desligado / pausado</span>
+                <img id="badgeOffImg" src="assets/badge-off-pt.webp" width="58" height="28" alt="Indicador cinza desligado no canto do chat" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="proof-note" data-i18n="proof_note">Componentes reais do programa exibidos sobre uma linha ilustrativa de conversa.</p>
+      </div>
+    </section>
+
+    <section class="section" id="passos">
+      <div class="wrap">
+        <h2 class="section-title" data-i18n="steps_title">Três passos, sem configuração técnica</h2>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">01</div>
+            <h3 data-i18n="s1_t">Extraia o ZIP e abra</h3>
+            <p data-i18n="s1_d">Clique com o botão direito no ZIP e escolha Extrair tudo. O programa avisa se for aberto de dentro do arquivo compactado.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">02</div>
+            <h3 data-i18n="s2_t">Escolha os dois idiomas</h3>
+            <p data-i18n="s2_d">Na primeira abertura você seleciona seu idioma (PT, EN, ES ou TR) e o idioma da outra pessoa. Teste em Teste aqui sem enviar nada.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">03</div>
+            <h3 data-i18n="s3_t">Use direto no chat</h3>
+            <p data-i18n="s3_d">Com a chave verde ligada, digite no Discord, WhatsApp ou Facebook e aperte Enter. Ele lembra o idioma de cada conversa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <h2 class="section-title" data-i18n="det_title">Feito para não atrapalhar o resto do PC</h2>
+          <p class="section-sub" data-i18n="det_sub">Tradutores improvisados costumam deixar gancho global ligado sempre e encher o Win+V de lixo. Aqui isso foi tratado de raiz.</p>
+        </div>
+
+        <ul class="detail-list">
+          <li class="detail-row">
+            <h3 data-i18n="d1_t">Ganchos só dentro do chat</h3>
+            <p data-i18n="d1_d">Teclado e mouse só são monitorados enquanto um chat habilitado está em foco. Em jogos, banco ou senhas, nenhum gancho fica ativo.</p>
+          </li>
+          <li class="detail-row">
+            <h3 data-i18n="d2_t">Área de transferência limpa</h3>
+            <p data-i18n="d2_d">Textos temporários ficam fora do histórico Win+V e da nuvem do Windows. Prints, imagens e arquivos copiados são restaurados.</p>
+          </li>
+          <li class="detail-row">
+            <h3 data-i18n="d3_t">Três motores grátis em cadeia</h3>
+            <p data-i18n="d3_d">Lara AI como padrão, Google+ e MyMemory como reserva automática. Chave própria opcional (Groq, Gemini, Ollama) em Opções avançadas.</p>
+          </li>
+          <li class="detail-row">
+            <h3 data-i18n="d4_t">Fácil de achar e de fechar</h3>
+            <p data-i18n="d4_d">Visível na barra de tarefas enquanto aberto, minimiza no —, esconde no × e fecha de vez em Engrenagem → Fechar o programa.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="atalhos">
+      <div class="wrap split">
+        <div>
+          <h2 class="section-title" data-i18n="keys_title">Apps suportados e atalhos</h2>
+          <p class="section-sub" data-i18n="keys_sub">Funciona por cima dos apps que você já usa, com opção de adicionar outros nomes de janela nas opções avançadas.</p>
+          <div class="apps-note">
+            <span class="tag">Discord</span>
+            <span class="tag">WhatsApp</span>
+            <span class="tag">Facebook / Messenger</span>
+            <span class="tag" data-i18n="tag_custom">+ apps personalizados</span>
+          </div>
+        </div>
+
+        <table class="keys-table">
+          <tbody>
+            <tr>
+              <td><kbd>Alt</kbd><span class="kbd-sep">+</span><kbd>T</kbd></td>
+              <td data-i18n="k1">Abrir ou esconder a janela</td>
+            </tr>
+            <tr>
+              <td><kbd>Alt</kbd><span class="kbd-sep">+</span><kbd>Shift</kbd><span class="kbd-sep">+</span><kbd>T</kbd></td>
+              <td data-i18n="k2">Ligar ou desligar o envio automático</td>
+            </tr>
+            <tr>
+              <td><kbd>F4</kbd></td>
+              <td data-i18n="k3">Traduzir texto selecionado (só com chat em foco)</td>
+            </tr>
+            <tr>
+              <td><kbd>Alt</kbd><span class="kbd-sep">+</span><kbd data-i18n="kbd_click">Clique</kbd></td>
+              <td data-i18n="k4">Traduzir mensagem direto sob o mouse</td>
+            </tr>
+            <tr>
+              <td><kbd>Esc</kbd><span class="kbd-sep">/</span><kbd>×</kbd></td>
+              <td data-i18n="k5">Esconder na bandeja (continua funcionando)</td>
+            </tr>
+            <tr>
+              <td><kbd data-i18n="kbd_click">Clique</kbd></td>
+              <td data-i18n="k6">No ícone do canto: abre a janela</td>
+            </tr>
+            <tr>
+              <td><kbd data-i18n="kbd_right">Botão direito</kbd></td>
+              <td data-i18n="k7">No ícone do canto: liga/desliga automático</td>
+            </tr>
+            <tr>
+              <td><kbd data-i18n="kbd_drag">Arrastar</kbd></td>
+              <td data-i18n="k8">No ícone do canto: move para onde quiser</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap two-col">
+        <div>
+          <h2 class="section-title" data-i18n="limits_title">O que ele não faz</h2>
+          <ul class="clean-list">
+            <li data-i18n="l1">Roda apenas no Windows 10 e 11 (64-bit) — sem versão Mac, Linux ou celular.</li>
+            <li data-i18n="l2">Precisa de internet para traduzir (não tem modelo offline embutido).</li>
+            <li data-i18n="l3">Não traduz texto dentro de imagens, áudio ou vídeo — apenas mensagens de texto.</li>
+            <li data-i18n="l4">Ainda não tem assinatura digital paga, então o Windows pode exibir a tela azul do SmartScreen.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="section-title" data-i18n="log_title">Novidades da versão</h2>
+          <p class="log-date">v1.2.0 · 26/12/2026</p>
+          <ul class="clean-list">
+            <li data-i18n="c1">Ganchos de teclado e mouse instalados apenas enquanto um chat habilitado está em foco.</li>
+            <li data-i18n="c2">Clipboard temporário excluído do histórico Win+V e da nuvem, preservando imagem e arquivo.</li>
+            <li data-i18n="c3">MyMemory adicionado como 3º motor gratuito de reserva + cooldown de 429 no Google+.</li>
+            <li data-i18n="c4">Novo ícone Chibi com headset e balão ⇄ (diferenciado do LegendClient Launcher).</li>
+            <li data-i18n="c5">Janela limpa sem bordas falsas, visível na barra de tarefas, botão Copiar no Teste aqui e verificador de atualização pronto.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="wrap">
+        <div class="dl-panel">
+          <div class="dl-top">
+            <div>
+              <h2 data-i18n="dl_title">Baixar v1.2.0</h2>
+              <p class="dl-copy" data-i18n="dl_copy">Pacote portátil de 64 bits. Não exige instalar .NET nem criar conta. Inclui guia rápido em português, inglês, espanhol e turco.</p>
+
+              <div class="dl-actions">
+                <a href="https://github.com/petadeteta22/translate-modal/releases/latest/download/TranslateModal-win-x64.zip" class="btn-solid" data-dl data-i18n="dl_btn">Baixar ZIP (67 MB)</a>
+                <a href="https://discord.gg/4gJs4uvGmK" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="dl_discord">Discord do Peta</a>
+              </div>
+
+              <p id="dlNotice" class="dl-notice" hidden data-i18n="dl_notice">Link direto ainda não configurado. Enquanto isso, pegue o ZIP oficial direto no Discord do Peta.</p>
+              <p class="dl-meta" data-i18n="dl_meta">TranslateModal-win-x64.zip · Windows 10/11 · Sem instalador</p>
+            </div>
+
+            <div class="trust-block">
+              <h3 data-i18n="trust_title">Privacidade e SmartScreen</h3>
+              <ul class="trust-list">
+                <li data-i18n="t1">O texto traduzido vai para serviços online (Lara, Google ou MyMemory). Não traduza senhas nem dados bancários.</li>
+                <li data-i18n="t2">Nenhuma chave pessoal vai dentro do executável. Chaves opcionais ficam salvas só no seu computador.</li>
+                <li data-i18n="t3">Sem assinatura digital paga por enquanto: clique em Mais informações → Executar assim mesmo somente se baixou do link oficial.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sha-strip" id="sha256">
+            <div class="sha-head-row">
+              <span class="sha-title" data-i18n="sha_heading">Verificação de integridade (SHA-256)</span>
+              <a id="vtLink" href="#" target="_blank" rel="noopener noreferrer" class="vt-link" hidden data-i18n="vt_label">Ver relatório no VirusTotal ↗</a>
+            </div>
+
+            <div class="hash-box">
+              <div class="hash-head">
+                <span class="hash-name">TranslateModal-win-x64.zip</span>
+                <button type="button" class="copy-btn" data-copy="394210e6bfff9789eed34f0375d732caebbb95942c50a05673d6086ef86d5247" data-i18n="copy">Copiar</button>
+              </div>
+              <code class="hash-val">394210e6bfff9789eed34f0375d732caebbb95942c50a05673d6086ef86d5247</code>
+            </div>
+
+            <div class="hash-box">
+              <div class="hash-head">
+                <span class="hash-name">TranslateModal.exe</span>
+                <button type="button" class="copy-btn" data-copy="60e84fc9dea682e5dd150186dc2340ab282c6633c78fb4186a5217eba4cb48ce" data-i18n="copy">Copiar</button>
+              </div>
+              <code class="hash-val">60e84fc9dea682e5dd150186dc2340ab282c6633c78fb4186a5217eba4cb48ce</code>
+            </div>
+
+            <div class="hash-box">
+              <div class="hash-head">
+                <span class="hash-name" data-i18n="cmd_label">Comando PowerShell para conferir o ZIP baixado</span>
+                <button type="button" class="copy-btn" data-copy="Get-FileHash .\TranslateModal-win-x64.zip -Algorithm SHA256" data-i18n="copy">Copiar</button>
+              </div>
+              <code class="hash-val">Get-FileHash .\TranslateModal-win-x64.zip -Algorithm SHA256</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap faq-wrap">
+        <h2 class="section-title" data-i18n="faq_title">Dúvidas comuns</h2>
+        <div class="faq-list">
+          <details>
+            <summary><span data-i18n="q1">Precisa pagar ou criar conta?</span><span class="plus" aria-hidden="true">+</span></summary>
+            <p data-i18n="a1">Não. É gratuito e funciona sem login. As chaves de Groq, Gemini ou Ollama local são totalmente opcionais.</p>
+          </details>
+          <details>
+            <summary><span data-i18n="q2">Atrapalha jogos ou anti-cheat?</span><span class="plus" aria-hidden="true">+</span></summary>
+            <p data-i18n="a2">Fora dos chats habilitados os ganchos de teclado e mouse são desinstalados automaticamente, então não ficam ativos enquanto você joga.</p>
+          </details>
+          <details>
+            <summary><span data-i18n="q3">Por que o × não fecha o programa?</span><span class="plus" aria-hidden="true">+</span></summary>
+            <p data-i18n="a3">Para continuar traduzindo enquanto você conversa sem ocupar a tela. Para encerrar de vez: Engrenagem → Fechar o programa, ou botão direito no ícone da bandeja → Sair.</p>
+          </details>
+          <details>
+            <summary><span data-i18n="q4">Posso desligar só numa conversa em português?</span><span class="plus" aria-hidden="true">+</span></summary>
+            <p data-i18n="a4">Sim. Na própria janela há o botão Não traduzir nesta conversa, que salva a exceção por canal.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">
+        <img src="assets/chibi-translate.png" alt="" width="20" height="20" />
+        Translate Modal v1.2.0 · Peta Legend
+      </span>
+      <div class="footer-links">
+        <a href="https://github.com/petadeteta22/translate-modal" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://youtube.com/@PetaLegend" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://twitch.tv/petalegend" target="_blank" rel="noopener noreferrer">Twitch</a>
+        <a href="https://discord.gg/4gJs4uvGmK" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="https://legendclient.com.br" target="_blank" rel="noopener noreferrer">Launcher</a>
+        <a href="mailto:peta.contato@outlook.com" data-i18n="footer_contact">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="copyLive" class="sr-only" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

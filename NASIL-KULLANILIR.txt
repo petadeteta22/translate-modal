@@ -1,0 +1,67 @@
+﻿TRANSLATEMODAL - KISA KULLANIM
+==============================
+
+Discord, WhatsApp ve Facebook sohbetlerini çevirir.
+Ücretsizdir. Hesap açman gerekmez.
+
+
+1) KUR
+------
+1. ZIP dosyasına sağ tıkla, "Tümünü ayıkla"yı seç.
+2. Açılan klasördeki TranslateModal.exe dosyasına çift tıkla.
+
+Mavi bir pencere çıkarsa ("Windows kişisel bilgisayarınızı korudu"):
+programın dijital imzası olmadığı için çıkar. Dosyayı doğrudan
+Peta'dan aldıysan "Ek bilgi" > "Yine de çalıştır"a tıkla.
+Başka bir yerden geldiyse açma.
+
+
+2) İLK AÇILIŞ
+-------------
+1. "Türkçe"ye tıkla.
+2. Karşındaki kişinin dilini seç.
+3. "Başla"ya tıkla.
+4. "Burada dene" kutusuna bir şey yaz ve "Çevir"e tıkla.
+   Bu deneme kimseye gönderilmez.
+
+
+3) MESAJ GÖNDER
+---------------
+Yeşil anahtar açıkken sohbette Türkçe yaz ve Enter'a bas.
+Mesajın çevrilip gönderilir.
+
+Türkçe konuştuğun bir arkadaşınla yazışırken
+"Bu sohbette çevirme" düğmesine tıkla.
+
+
+4) MESAJ OKU
+------------
+Mesajı fareyle seç, çıkan "Çevir" düğmesine tıkla.
+
+
+5) GİZLE / KAPAT
+----------------
+× pencereyi gizler, program çalışmaya devam eder.
+Tekrar açmak için: sohbetin köşesindeki simgeye tıkla.
+Tamamen kapatmak için: Ayarlar (çark) > "Programı kapat".
+
+
+SORUN OLURSA
+------------
+- Mesaj çevrilmeden gidiyor:
+  Yeşil anahtar açık mı, bak. O sohbette çeviriyi kapatmış
+  olabilirsin: "Bu sohbette yeniden çevir"e tıkla.
+- "İnternet bağlantısı yok" yazıyor:
+  Bağlantını kontrol et. Yazdığın metin silinmez.
+- "Art arda çok fazla çeviri yapıldı" yazıyor:
+  1 dakika bekle.
+- Alt+T çalışmıyor:
+  Başka bir program kullanıyor. Saatin yanındaki simgeye tıkla.
+- Antivirüs engelliyor:
+  Antivirüsü kapatma, Peta'ya haber ver.
+
+
+GİZLİLİK
+--------
+Çevrilen metin, internetteki çeviri hizmetlerine (Lara veya Google)
+gönderilir. Şifre, banka bilgisi veya özel bilgi çevirme.

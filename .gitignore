@@ -1,0 +1,14 @@
+# Build outputs & local personal data (NUNCA subir para o Git)
+bin/
+obj/
+publish/
+publish_release/
+settings.json
+*.zip
+*.sha256.txt
+*.pdb
+*.log
+*.tmp
+Assets/*-preview.png
+Abrir Tradutor.bat
+PUBLICAR-CHECKLIST.md

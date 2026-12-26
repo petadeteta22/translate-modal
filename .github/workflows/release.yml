@@ -1,0 +1,90 @@
+name: Build & Release Translate Modal
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish self-contained win-x64
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          dotnet publish PetaTranslator.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:EnableCompressionInSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:DebugType=none `
+            -p:DebugSymbols=false `
+            -o dist
+          Copy-Item README-release.txt dist\README.txt -Force
+          Copy-Item NASIL-KULLANILIR.txt dist\NASIL-KULLANILIR.txt -Force
+
+      # Opcional: quando aprovado na SignPath Foundation (open source), descomente este bloco
+      # e configure os segredos SIGNPATH_API_TOKEN / SIGNPATH_ORGANIZATION_ID no GitHub.
+      # - name: Sign executable with SignPath Foundation
+      #   uses: signpath/github-action-submit-signing-request@v1
+      #   with:
+      #     api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
+      #     organization-id: '${{ vars.SIGNPATH_ORGANIZATION_ID }}'
+      #     project-slug: 'translate-modal'
+      #     signing-policy-slug: 'release-signing'
+      #     artifact-configuration-slug: 'exe'
+      #     github-artifact-id: ...
+      #     wait-for-completion: true
+
+      - name: Create ZIP and SHA-256 checksum
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          [System.IO.Compression.ZipFile]::CreateFromDirectory(
+            (Resolve-Path 'dist').Path,
+            (Join-Path (Get-Location) 'TranslateModal-win-x64.zip'),
+            [System.IO.Compression.CompressionLevel]::Optimal,
+            $false
+          )
+          $zipHash = (Get-FileHash TranslateModal-win-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          $exeHash = (Get-FileHash dist\TranslateModal.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$zipHash  TranslateModal-win-x64.zip`r`n$exeHash  TranslateModal.exe" | Set-Content -Path TranslateModal-win-x64.sha256.txt -Encoding ASCII
+
+      - name: Check existing release assets
+        id: relcheck
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $assets = gh release view $tag --json assets --jq '.assets[].name' 2>$null
+          if ($assets -match 'TranslateModal-win-x64\.zip') {
+            "exists=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          } else {
+            "exists=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          }
+
+      - name: Upload GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') && steps.relcheck.outputs.exists != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            TranslateModal-win-x64.zip
+            TranslateModal-win-x64.sha256.txt
+          generate_release_notes: true
