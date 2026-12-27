@@ -9,6 +9,7 @@ Discord, WhatsApp ve Facebook sohbetlerini çevirir.
 ------
 1. ZIP dosyasına sağ tıkla, "Tümünü ayıkla"yı seç.
 2. Açılan klasördeki TranslateModal.exe dosyasına çift tıkla.
+   (Windows dosya uzantılarını gizliyorsa sadece "TranslateModal" ve Chibi simgesi olarak görünür.)
 
 Mavi bir pencere çıkarsa ("Windows kişisel bilgisayarınızı korudu"):
 programın dijital imzası olmadığı için çıkar. Dosyayı doğrudan
@@ -23,6 +24,9 @@ Başka bir yerden geldiyse açma.
 3. "Başla"ya tıkla.
 4. "Burada dene" kutusuna bir şey yaz ve "Çevir"e tıkla.
    Bu deneme kimseye gönderilmez.
+
+Varsayılan olarak Windows açıldığında sistem tepsisinde ve sohbet köşesinde
+widget olarak sessizce başlar. Kapatmak için: Ayarlar (çark) > "Windows açılınca başlat".
 
 
 3) MESAJ GÖNDER
@@ -63,5 +67,5 @@ SORUN OLURSA
 
 GİZLİLİK
 --------
-Çevrilen metin, internetteki çeviri hizmetlerine (Lara veya Google)
+Çevrilen metin, internetteki çeviri hizmetlerine (Lara, Google veya MyMemory)
 gönderilir. Şifre, banka bilgisi veya özel bilgi çevirme.

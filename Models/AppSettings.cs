@@ -80,6 +80,7 @@ public sealed class AppSettings
 
     public bool AutoTranslateOnSend { get; set; } = false;
     public bool AutoMatchConversationLanguage { get; set; } = true;
+    public bool StartWithWindows { get; set; } = true;
     public bool CompactMode { get; set; } = false;
     public bool SelectionPopupReadMessages { get; set; } = true;
     public bool AltClickReadMessages { get; set; } = true;

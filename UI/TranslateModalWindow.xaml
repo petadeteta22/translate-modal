@@ -166,8 +166,11 @@
                     <TextBlock x:Name="FrTitleText" FontSize="15" FontWeight="SemiBold" Foreground="#F2F3F5"
                                TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,10"/>
                     <UniformGrid x:Name="FrTargetsGrid" Columns="2" Margin="-4,0,-4,10"/>
-                    <CheckBox x:Name="FrAutoCheck" IsChecked="True" Foreground="#DBDEE1" FontSize="12.5" Margin="2,0,0,10">
+                    <CheckBox x:Name="FrAutoCheck" IsChecked="True" Foreground="#DBDEE1" FontSize="12.5" Margin="2,0,0,7">
                         <TextBlock x:Name="FrAutoText" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox x:Name="FrStartupCheck" IsChecked="True" Foreground="#DBDEE1" FontSize="12.5" Margin="2,0,0,10">
+                        <TextBlock x:Name="FrStartupText" TextWrapping="Wrap"/>
                     </CheckBox>
                     <TextBlock x:Name="FrPrivacyText" FontSize="11.5" Foreground="#949BA4" TextWrapping="Wrap" Margin="2,0,0,12"/>
                     <Grid>

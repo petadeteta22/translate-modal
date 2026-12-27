@@ -178,7 +178,7 @@ public partial class TranslateModalWindow : Window
         SelectByTag(EngineCombo, _settings.Engine.ToString());
 
         AutoTranslateSwitch.IsChecked = _settings.AutoTranslateOnSend;
-        StartWithWindowsCheck.IsChecked = StartupHelper.IsEnabled();
+        StartWithWindowsCheck.IsChecked = _settings.StartWithWindows && StartupHelper.IsEnabled();
         AutoMatchConvLangCheck.IsChecked = _settings.AutoMatchConversationLanguage;
         NormalizeSlangCheck.IsChecked = _settings.NormalizeBrazilianSlang;
         FloatingButtonCheck.IsChecked = _settings.ShowFloatingButton;
@@ -258,7 +258,7 @@ public partial class TranslateModalWindow : Window
         }
 
         var target = _bridge.FindBestTargetWindow();
-        double approxH = _settings.FirstRunCompleted ? 420 : 280;
+        double approxH = _settings.FirstRunCompleted ? 420 : 320;
 
         if (target != null && !Win32Native.IsIconic(target.Hwnd) && Win32Native.GetVisibleWindowRect(target.Hwnd, out var rect) && rect.Width > 300)
         {
@@ -352,11 +352,13 @@ public partial class TranslateModalWindow : Window
         FirstRunTargetPanel.Visibility = Visibility.Visible;
         FrTitleText.Text = L.T("first.title");
         FrAutoText.Text = L.T("first.auto");
+        FrStartupText.Text = L.T("first.startup");
         FrPrivacyText.Text = L.T("first.privacy");
         FrBackBtn.Content = L.T("app.back");
         FrStartBtn.Content = L.T("first.start");
         FrStartBtn.IsEnabled = false;
         FrAutoCheck.IsChecked = true;
+        FrStartupCheck.IsChecked = _settings.StartWithWindows;
         _firstRunTarget = null;
 
         FrTargetsGrid.Children.Clear();
@@ -396,9 +398,11 @@ public partial class TranslateModalWindow : Window
         if (_firstRunTarget == null) return;
         _settings.TargetLang = _firstRunTarget;
         _settings.AutoTranslateOnSend = FrAutoCheck.IsChecked == true;
+        _settings.StartWithWindows = FrStartupCheck.IsChecked == true;
         _settings.FirstRunCompleted = true;
         _settings.ShowOnboardingTip = true;
         _settings.Save();
+        StartupHelper.SetEnabled(_settings.StartWithWindows, startInBackground: true);
 
         LoadUiFromSettings();
         ShowMainView();
@@ -636,7 +640,10 @@ public partial class TranslateModalWindow : Window
     private void StartupCheck_Changed(object sender, RoutedEventArgs e)
     {
         if (_isInitializing) return;
-        StartupHelper.SetEnabled(StartWithWindowsCheck.IsChecked == true);
+        bool enable = StartWithWindowsCheck.IsChecked == true;
+        _settings.StartWithWindows = enable;
+        _settings.Save();
+        StartupHelper.SetEnabled(enable, startInBackground: true);
     }
 
     private void LangOrOption_Changed(object sender, SelectionChangedEventArgs e)

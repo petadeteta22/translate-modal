@@ -27,7 +27,7 @@ public static class StartupHelper
         }
     }
 
-    public static bool SetEnabled(bool enable)
+    public static bool SetEnabled(bool enable, bool startInBackground = true)
     {
         try
         {
@@ -38,7 +38,8 @@ public static class StartupHelper
             {
                 var exe = Environment.ProcessPath ?? Process.GetCurrentProcess().MainModule?.FileName;
                 if (string.IsNullOrWhiteSpace(exe)) return false;
-                key.SetValue(ValueName, $"\"{exe}\"");
+                var value = startInBackground ? $"\"{exe}\" --background" : $"\"{exe}\"";
+                key.SetValue(ValueName, value);
             }
             else
             {

@@ -57,6 +57,10 @@ public partial class App : Application
             return;
         }
 
+        bool startInBackground = Array.Exists(e.Args, a =>
+            string.Equals(a, "--background", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(a, "--tray", StringComparison.OrdinalIgnoreCase));
+
         _settings = AppSettings.Load();
         L.CurrentLang = _settings.UiLanguage;
 
@@ -119,10 +123,13 @@ public partial class App : Application
 
         SetupTrayIcon();
         SetupGlobalHotkeys();
+        if (_settings.FirstRunCompleted && _settings.StartWithWindows)
+            StartupHelper.SetEnabled(true, startInBackground: true);
         _bridge.Start();
 
         _floatingButton.SyncPositionWithTarget();
-        _modal.OpenCenteredOnTarget();
+        if (!startInBackground || !_settings.FirstRunCompleted)
+            _modal.OpenCenteredOnTarget();
         _ = CheckForUpdatesSilentlyAsync();
     }
 

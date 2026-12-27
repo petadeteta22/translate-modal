@@ -143,7 +143,7 @@ public static class L
         // Settings
         ["set.sec.general"] = new() { ["pt"] = "GERAL", ["en"] = "GENERAL", ["es"] = "GENERAL", ["tr"] = "GENEL" },
         ["set.ui_lang"] = new() { ["pt"] = "Seu idioma:", ["en"] = "Your language:", ["es"] = "Tu idioma:", ["tr"] = "Senin dilin:" },
-        ["set.startup"] = new() { ["pt"] = "Abrir junto com o Windows", ["en"] = "Start with Windows", ["es"] = "Abrir con Windows", ["tr"] = "Windows açılınca başlat" },
+        ["set.startup"] = new() { ["pt"] = "Abrir junto com o Windows (widget na bandeja)", ["en"] = "Start with Windows (tray widget)", ["es"] = "Iniciar con Windows (widget en bandeja)", ["tr"] = "Windows açılınca başlat (tepsi widget'ı)" },
         ["set.auto_match"] = new() { ["pt"] = "Lembrar o idioma de cada conversa", ["en"] = "Remember the language of each chat", ["es"] = "Recordar el idioma de cada chat", ["tr"] = "Her sohbetin dilini hatırla" },
         ["set.auto_match_desc"] = new() { ["pt"] = "Ao traduzir uma mensagem, sua resposta passa a sair no idioma dela.", ["en"] = "When you translate a message, your reply switches to its language.", ["es"] = "Al traducir un mensaje, tu respuesta pasa a salir en ese idioma.", ["tr"] = "Bir mesajı çevirdiğinde, yanıtın da o dile çevrilir." },
         ["set.slang"] = new() { ["pt"] = "Entender gírias brasileiras (vc, pq, blz, vlw, tmj, kkk)", ["en"] = "Normalize Brazilian chat slang (when source is PT-BR)", ["es"] = "Normalizar jerga brasileña (cuando el origen es PT-BR)", ["tr"] = "Brezilya sohbet argosunu düzenle (kaynak PT-BR ise)" },
@@ -172,10 +172,10 @@ public static class L
         ["set.engine"] = new() { ["pt"] = "MOTOR DE TRADUÇÃO", ["en"] = "TRANSLATION ENGINE", ["es"] = "MOTOR DE TRADUCCIÓN", ["tr"] = "ÇEVİRİ MOTORU" },
         ["set.api_note"] = new()
         {
-            ["pt"] = "Opcional: já funciona grátis sem chave (Lara + Google). Chaves ficam salvas só no seu PC.",
-            ["en"] = "Optional: works free without a key (Lara + Google). Keys are saved only on your PC.",
-            ["es"] = "Opcional: funciona gratis sin clave (Lara + Google). Las claves se guardan solo en tu PC.",
-            ["tr"] = "İsteğe bağlı: anahtar olmadan ücretsiz çalışır (Lara + Google). Anahtarlar sadece senin PC'nde saklanır."
+            ["pt"] = "Opcional: já funciona grátis sem chave (Lara, Google e MyMemory). Chaves ficam salvas só no seu PC.",
+            ["en"] = "Optional: works free without a key (Lara, Google and MyMemory). Keys are saved only on your PC.",
+            ["es"] = "Opcional: funciona gratis sin clave (Lara, Google y MyMemory). Las claves se guardan solo en tu PC.",
+            ["tr"] = "İsteğe bağlı: anahtar olmadan ücretsiz çalışır (Lara, Google ve MyMemory). Anahtarlar sadece senin PC'nde saklanır."
         },
 
         // Tray menu
@@ -195,7 +195,8 @@ public static class L
         ["recv.select_first"] = new() { ["pt"] = "Selecione uma mensagem com o mouse e tente de novo.", ["en"] = "Select a message with the mouse and try again.", ["es"] = "Selecciona un mensaje con el ratón e inténtalo de nuevo.", ["tr"] = "Önce fareyle bir mesaj seç, sonra tekrar dene." },
         ["first.title"] = new() { ["pt"] = "Que idioma a outra pessoa fala?", ["en"] = "What language does the other person speak?", ["es"] = "¿Qué idioma habla la otra persona?", ["tr"] = "Karşındaki kişi hangi dili konuşuyor?" },
         ["first.auto"] = new() { ["pt"] = "Traduzir minhas mensagens quando eu apertar Enter", ["en"] = "Translate my messages when I press Enter", ["es"] = "Traducir mis mensajes cuando pulse Enter", ["tr"] = "Enter'a bastığımda mesajlarımı çevir" },
-        ["first.privacy"] = new() { ["pt"] = "O texto vai para serviços de tradução na internet (Lara ou Google). Não traduza senhas nem dados pessoais.", ["en"] = "The text goes to online translation services (Lara or Google). Do not translate passwords or personal data.", ["es"] = "El texto va a servicios de traducción en internet (Lara o Google). No traduzcas contraseñas ni datos personales.", ["tr"] = "Metin, internetteki çeviri hizmetlerine (Lara veya Google) gönderilir. Şifre veya kişisel bilgi çevirme." },
+        ["first.startup"] = new() { ["pt"] = "Abrir junto com o Windows (fica na bandeja como widget)", ["en"] = "Start with Windows (stays in tray as a widget)", ["es"] = "Iniciar con Windows (queda en la bandeja como widget)", ["tr"] = "Windows açılınca başlat (tepside widget olarak bekler)" },
+        ["first.privacy"] = new() { ["pt"] = "O texto vai para serviços de tradução na internet (Lara, Google ou MyMemory). Não traduza senhas nem dados pessoais.", ["en"] = "The text goes to online translation services (Lara, Google or MyMemory). Do not translate passwords or personal data.", ["es"] = "El texto va a servicios de traducción en internet (Lara, Google o MyMemory). No traduzcas contraseñas ni datos personales.", ["tr"] = "Metin, internetteki çeviri hizmetlerine (Lara, Google veya MyMemory) gönderilir. Şifre veya kişisel bilgi çevirme." },
         ["first.start"] = new() { ["pt"] = "Começar", ["en"] = "Start", ["es"] = "Empezar", ["tr"] = "Başla" },
         ["try.label"] = new() { ["pt"] = "Teste aqui (não envia para ninguém):", ["en"] = "Try it here (nothing is sent to anyone):", ["es"] = "Prueba aquí (no se envía a nadie):", ["tr"] = "Burada dene (kimseye gönderilmez):" },
         ["try.placeholder"] = new() { ["pt"] = "Digite uma frase para testar...", ["en"] = "Type a phrase to try...", ["es"] = "Escribe una frase para probar...", ["tr"] = "Denemek için bir cümle yaz..." },

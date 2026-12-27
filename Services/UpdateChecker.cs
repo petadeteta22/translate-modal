@@ -26,7 +26,7 @@ public static class UpdateChecker
 
     static UpdateChecker()
     {
-        Http.DefaultRequestHeaders.UserAgent.ParseAdd("TranslateModal/1.2.0");
+        Http.DefaultRequestHeaders.UserAgent.ParseAdd("TranslateModal/1.2.1");
         Http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
     }
 
