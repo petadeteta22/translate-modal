@@ -1,0 +1,67 @@
+TRANSLATE MODAL - KISA KULLANIM
+=================================
+
+Discord, WhatsApp ve Facebook sohbetlerini çevirir.
+Ücretsizdir. Hesap açman gerekmez. Program zaten kurulu.
+
+
+1) İLK AÇILIŞ
+-------------
+Başlat menüsünden veya saatin yanındaki simgeden (^ oku) aç.
+1. "Türkçe"ye tıkla.
+2. Karşındaki kişinin dilini seç.
+3. "Başla"ya tıkla.
+4. "Burada dene" kutusuna bir şey yaz ve "Çevir"e tıkla.
+   Bu deneme kimseye gönderilmez.
+
+Varsayılan olarak Windows açıldığında saatin yanında sessizce başlar.
+Kapatmak için: Ayarlar (çark) > "Windows açılınca başlat".
+
+
+2) MESAJ GÖNDER
+---------------
+Yeşil anahtar açıkken sohbette Türkçe yaz ve Enter'a bas.
+Mesajın çevrilip gönderilir.
+
+Türkçe konuştuğun bir arkadaşınla yazışırken
+"Bu sohbette çevirme" düğmesine tıkla.
+
+
+3) MESAJ OKU
+------------
+Mesajı fareyle seç, çıkan "Çevir" düğmesine tıkla (veya F4'e bas).
+Mesajın üzerine Alt + Tıkla da çalışır.
+
+
+4) KISAYOLLAR VE GİZLE / KAPAT
+------------------------------
+- Alt + T: Pencereyi aç / gizle
+- Alt + Shift + T: Otomatik çeviriyi aç / kapat
+- F4: Seçili metni çevir (sohbet öndeyken)
+- Alt + Tıkla: Fare altındaki mesajı çevir
+- Esc / ×: Saatin yanına gizler (çalışmaya devam eder)
+
+Tekrar açmak için: saatin yanındaki simge (^ oku), sohbet köşesi veya Alt+T.
+Tamamen kapatmak için: Ayarlar (çark) > "Programı kapat" (veya tepsi > Çıkış).
+
+
+SORUN OLURSA
+------------
+- Mesaj çevrilmeden gidiyor:
+  Yeşil anahtar açık mı, bak. O sohbette çeviriyi kapatmış
+  olabilirsin: "Bu sohbette yeniden çevir"e tıkla.
+- "İnternet bağlantısı yok" yazıyor:
+  Bağlantını kontrol et. Yazdığın metin silinmez.
+- "Art arda çok fazla çeviri yapıldı" yazıyor:
+  Birkaç dakika bekle.
+- Alt+T çalışmıyor:
+  Başka bir program kullanıyor. Saatin yanındaki simgeye (^ oku) tıkla.
+- Antivirüs engelliyor:
+  Antivirüsü kapatma, Peta'ya haber ver.
+
+
+GİZLİLİK
+--------
+Çevrilen metin, internetteki çeviri hizmetlerine (Lara, Google veya MyMemory;
+Gelişmiş'te isteğe bağlı Pollinations veya kendi anahtarın) gönderilir.
+Şifre, banka bilgisi veya özel bilgi çevirme.

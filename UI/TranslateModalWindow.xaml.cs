@@ -178,7 +178,7 @@ public partial class TranslateModalWindow : Window
         SelectByTag(EngineCombo, _settings.Engine.ToString());
 
         AutoTranslateSwitch.IsChecked = _settings.AutoTranslateOnSend;
-        StartWithWindowsCheck.IsChecked = _settings.StartWithWindows && StartupHelper.IsEnabled();
+        StartWithWindowsCheck.IsChecked = StartupHelper.IsEnabled();
         AutoMatchConvLangCheck.IsChecked = _settings.AutoMatchConversationLanguage;
         NormalizeSlangCheck.IsChecked = _settings.NormalizeBrazilianSlang;
         FloatingButtonCheck.IsChecked = _settings.ShowFloatingButton;
@@ -214,6 +214,8 @@ public partial class TranslateModalWindow : Window
         var fullLabel = target?.ConversationLabel ?? target?.DisplayName ?? "Chat";
         TargetAppBadgeText.Text = fullLabel;
         TargetAppPill.ToolTip = target?.DisplayName is string d && d != fullLabel ? $"{fullLabel} • {d}" : fullLabel;
+        PauseChatBtn.IsEnabled = target != null;
+        PauseChatBtn.Opacity = target != null ? 1.0 : 0.5;
         UpdatePauseChatButton();
     }
 
@@ -258,7 +260,8 @@ public partial class TranslateModalWindow : Window
         }
 
         var target = _bridge.FindBestTargetWindow();
-        double approxH = _settings.FirstRunCompleted ? 420 : 320;
+        double approxH = _settings.FirstRunCompleted ? 420 : 355;
+        var wa = SystemParameters.WorkArea;
 
         if (target != null && !Win32Native.IsIconic(target.Hwnd) && Win32Native.GetVisibleWindowRect(target.Hwnd, out var rect) && rect.Width > 300)
         {
@@ -275,14 +278,14 @@ public partial class TranslateModalWindow : Window
             double dW = rect.Width / scale;
             double dH = rect.Height / scale;
 
-            Left = dLeft + (dW - Width) / 2;
-            Top = Math.Max(SystemParameters.WorkArea.Top + 16, dTop + (dH - approxH) / 2);
+            Left = Math.Max(wa.Left + 8, Math.Min(dLeft + (dW - Width) / 2, wa.Right - Width - 8));
+            double desiredTop = dTop + (dH - approxH) / 2;
+            Top = Math.Max(wa.Top + 16, Math.Min(desiredTop, Math.Max(wa.Top + 16, wa.Bottom - approxH - 16)));
         }
         else
         {
-            var wa = SystemParameters.WorkArea;
             Left = wa.Left + (wa.Width - Width) / 2;
-            Top = wa.Top + (wa.Height - approxH) / 2;
+            Top = Math.Max(wa.Top + 16, wa.Top + (wa.Height - approxH) / 2);
         }
 
         if (WindowState == WindowState.Minimized)
@@ -358,7 +361,7 @@ public partial class TranslateModalWindow : Window
         FrStartBtn.Content = L.T("first.start");
         FrStartBtn.IsEnabled = false;
         FrAutoCheck.IsChecked = true;
-        FrStartupCheck.IsChecked = _settings.StartWithWindows;
+        FrStartupCheck.IsChecked = _settings.StartWithWindows && !StartupHelper.IsOptedOut();
         _firstRunTarget = null;
 
         FrTargetsGrid.Children.Clear();
@@ -641,9 +644,17 @@ public partial class TranslateModalWindow : Window
     {
         if (_isInitializing) return;
         bool enable = StartWithWindowsCheck.IsChecked == true;
-        _settings.StartWithWindows = enable;
-        _settings.Save();
-        StartupHelper.SetEnabled(enable, startInBackground: true);
+        if (StartupHelper.SetEnabled(enable, startInBackground: true))
+        {
+            _settings.StartWithWindows = enable;
+            _settings.Save();
+        }
+        else
+        {
+            _isInitializing = true;
+            StartWithWindowsCheck.IsChecked = StartupHelper.IsEnabled();
+            _isInitializing = false;
+        }
     }
 
     private void LangOrOption_Changed(object sender, SelectionChangedEventArgs e)

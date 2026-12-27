@@ -1,5 +1,5 @@
 ﻿# Generates high-DPI blue-obsidian Inno Setup 7 artwork for Translate Modal.
-# Keeps all files inside D:\Peta-Discord-Translator\installer\artes (never writes to C:).
+# Keeps all generated PNGs inside installer\artes (never writes to C:).
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing

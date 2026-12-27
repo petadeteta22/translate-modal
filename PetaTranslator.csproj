@@ -13,6 +13,9 @@
     <ApplicationIcon>Assets\chibi-translate.ico</ApplicationIcon>
     <Version>1.2.1</Version>
     <Product>Translate Modal</Product>
+    <Company>Peta Legend</Company>
+    <Copyright>© 2026 Peta Legend (MIT License)</Copyright>
+    <Description>Lightweight translator for Discord, WhatsApp, and Facebook</Description>
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>

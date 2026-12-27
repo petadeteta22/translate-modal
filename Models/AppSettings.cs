@@ -192,6 +192,18 @@ public sealed class AppSettings
                 var loaded = JsonSerializer.Deserialize<AppSettings>(json, JsonOpts);
                 if (loaded != null)
                 {
+                    using (var doc = JsonDocument.Parse(json))
+                    {
+                        if (doc.RootElement.ValueKind == JsonValueKind.Object &&
+                            !doc.RootElement.TryGetProperty(nameof(UiLanguage), out _))
+                        {
+                            var winLang = WindowsUiLanguage();
+                            loaded.UiLanguage = winLang;
+                            loaded.NativeLanguage = winLang;
+                            loaded.SourceLang = winLang;
+                            loaded.ReceiveTargetLang = winLang;
+                        }
+                    }
                     if (loaded.QuickLanguages == null || loaded.QuickLanguages.Count == 0)
                         loaded.QuickLanguages = new() { "es-419", "en-US", "tr-TR", "es-ES", "zh-CN" };
                     loaded.FloatingPositions ??= new();

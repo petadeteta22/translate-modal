@@ -11,9 +11,8 @@ namespace PetaTranslator.Services;
 public sealed record UpdateInfo(Version LatestVersion, string ReleaseUrl);
 
 /// <summary>
-/// Optional lightweight update check against GitHub Releases.
-/// Disabled by default until ReleasesApiUrl is configured, so zero background requests
-/// run before the repository is published. Never auto-downloads or executes code.
+/// Lightweight update check against GitHub Releases.
+/// Never auto-downloads or executes code; only shows a link when a newer release exists.
 /// </summary>
 public static class UpdateChecker
 {

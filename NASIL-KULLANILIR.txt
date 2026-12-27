@@ -1,5 +1,5 @@
-﻿TRANSLATEMODAL - KISA KULLANIM
-==============================
+﻿TRANSLATE MODAL - KISA KULLANIM (TAŞINABİLİR ZIP)
+==================================================
 
 Discord, WhatsApp ve Facebook sohbetlerini çevirir.
 Ücretsizdir. Hesap açman gerekmez.
@@ -8,12 +8,13 @@ Discord, WhatsApp ve Facebook sohbetlerini çevirir.
 1) KUR
 ------
 1. ZIP dosyasına sağ tıkla, "Tümünü ayıkla"yı seç.
-2. Açılan klasördeki TranslateModal.exe dosyasına çift tıkla.
+2. Klasörü Belgeler'e taşı (Windows ile otomatik açılacaksa İndirilenler'de bırakma).
+3. TranslateModal.exe dosyasına çift tıkla.
    (Windows dosya uzantılarını gizliyorsa sadece "TranslateModal" ve Chibi simgesi olarak görünür.)
 
 Mavi bir pencere çıkarsa ("Windows kişisel bilgisayarınızı korudu"):
 programın dijital imzası olmadığı için çıkar. Dosyayı doğrudan
-Peta'dan aldıysan "Ek bilgi" > "Yine de çalıştır"a tıkla.
+resmi bağlantıdan aldıysan "Ek bilgi" > "Yine de çalıştır"a tıkla.
 Başka bir yerden geldiyse açma.
 
 
@@ -25,8 +26,8 @@ Başka bir yerden geldiyse açma.
 4. "Burada dene" kutusuna bir şey yaz ve "Çevir"e tıkla.
    Bu deneme kimseye gönderilmez.
 
-Varsayılan olarak Windows açıldığında sistem tepsisinde ve sohbet köşesinde
-widget olarak sessizce başlar. Kapatmak için: Ayarlar (çark) > "Windows açılınca başlat".
+Varsayılan olarak Windows açıldığında saatin yanında (^ oku) sessizce başlar.
+Kapatmak için: Ayarlar (çark) > "Windows açılınca başlat".
 
 
 3) MESAJ GÖNDER
@@ -40,14 +41,20 @@ Türkçe konuştuğun bir arkadaşınla yazışırken
 
 4) MESAJ OKU
 ------------
-Mesajı fareyle seç, çıkan "Çevir" düğmesine tıkla.
+Mesajı fareyle seç, çıkan "Çevir" düğmesine tıkla (veya F4'e bas).
+Mesajın üzerine Alt + Tıkla da çalışır.
 
 
-5) GİZLE / KAPAT
-----------------
-× pencereyi gizler, program çalışmaya devam eder.
-Tekrar açmak için: sohbetin köşesindeki simgeye tıkla.
-Tamamen kapatmak için: Ayarlar (çark) > "Programı kapat".
+5) KISAYOLLAR VE GİZLE / KAPAT
+------------------------------
+- Alt + T: Pencereyi aç / gizle
+- Alt + Shift + T: Otomatik çeviriyi aç / kapat
+- F4: Seçili metni çevir (sohbet öndeyken)
+- Alt + Tıkla: Fare altındaki mesajı çevir
+- Esc / ×: Saatin yanına gizler (çalışmaya devam eder)
+
+Tekrar açmak için: saatin yanındaki simge (^ oku), sohbet köşesi veya Alt+T.
+Tamamen kapatmak için: Ayarlar (çark) > "Programı kapat" (veya tepsi > Çıkış).
 
 
 SORUN OLURSA
@@ -58,14 +65,15 @@ SORUN OLURSA
 - "İnternet bağlantısı yok" yazıyor:
   Bağlantını kontrol et. Yazdığın metin silinmez.
 - "Art arda çok fazla çeviri yapıldı" yazıyor:
-  1 dakika bekle.
+  Birkaç dakika bekle.
 - Alt+T çalışmıyor:
-  Başka bir program kullanıyor. Saatin yanındaki simgeye tıkla.
+  Başka bir program kullanıyor. Saatin yanındaki simgeye (^ oku) tıkla.
 - Antivirüs engelliyor:
   Antivirüsü kapatma, Peta'ya haber ver.
 
 
 GİZLİLİK
 --------
-Çevrilen metin, internetteki çeviri hizmetlerine (Lara, Google veya MyMemory)
-gönderilir. Şifre, banka bilgisi veya özel bilgi çevirme.
+Çevrilen metin, internetteki çeviri hizmetlerine (Lara, Google veya MyMemory;
+Gelişmiş'te isteğe bağlı Pollinations veya kendi anahtarın) gönderilir.
+Şifre, banka bilgisi veya özel bilgi çevirme.

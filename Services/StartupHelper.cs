@@ -12,6 +12,8 @@ public static class StartupHelper
 {
     private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string ValueName = "TranslateModalApp";
+    private const string OptOutKeyPath = @"Software\TranslateModal";
+    private const string OptOutValueName = "StartupOptOut";
 
     public static bool IsEnabled()
     {
@@ -27,23 +29,44 @@ public static class StartupHelper
         }
     }
 
+    public static bool IsOptedOut()
+    {
+        try
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(OptOutKeyPath, writable: false);
+            if (key == null) return false;
+            var val = key.GetValue(OptOutValueName);
+            return val is int i && i == 1;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     public static bool SetEnabled(bool enable, bool startInBackground = true)
     {
         try
         {
-            using var key = Registry.CurrentUser.OpenSubKey(RunKeyPath, writable: true);
-            if (key == null) return false;
+            using var runKey = Registry.CurrentUser.OpenSubKey(RunKeyPath, writable: true);
+            if (runKey == null) return false;
 
             if (enable)
             {
                 var exe = Environment.ProcessPath ?? Process.GetCurrentProcess().MainModule?.FileName;
                 if (string.IsNullOrWhiteSpace(exe)) return false;
                 var value = startInBackground ? $"\"{exe}\" --background" : $"\"{exe}\"";
-                key.SetValue(ValueName, value);
+                runKey.SetValue(ValueName, value);
+
+                using var optKey = Registry.CurrentUser.OpenSubKey(OptOutKeyPath, writable: true);
+                optKey?.DeleteValue(OptOutValueName, throwOnMissingValue: false);
             }
             else
             {
-                key.DeleteValue(ValueName, throwOnMissingValue: false);
+                runKey.DeleteValue(ValueName, throwOnMissingValue: false);
+
+                using var optKey = Registry.CurrentUser.CreateSubKey(OptOutKeyPath, writable: true);
+                optKey?.SetValue(OptOutValueName, 1, RegistryValueKind.DWord);
             }
             return true;
         }

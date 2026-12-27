@@ -123,7 +123,7 @@ public partial class App : Application
 
         SetupTrayIcon();
         SetupGlobalHotkeys();
-        if (_settings.FirstRunCompleted && _settings.StartWithWindows)
+        if (_settings.FirstRunCompleted && _settings.StartWithWindows && !StartupHelper.IsOptedOut())
             StartupHelper.SetEnabled(true, startInBackground: true);
         _bridge.Start();
 
@@ -291,7 +291,7 @@ public partial class App : Application
 
     private void OpenOrToggleModal()
     {
-        if (_modal.IsVisible && _modal.WindowState != WindowState.Minimized)
+        if (_modal.IsVisible && _modal.WindowState != WindowState.Minimized && _settings.FirstRunCompleted)
         {
             _modal.Hide();
             return;

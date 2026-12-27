@@ -74,7 +74,7 @@ jobs:
         run: |
           $tag = "${{ github.ref_name }}"
           $assets = gh release view $tag --json assets --jq '.assets[].name' 2>$null
-          if ($assets -match 'TranslateModal-win-x64\.zip') {
+          if (($assets -match 'TranslateModal-win-x64\.zip') -or ($assets -match 'TranslateModal-Setup-win-x64\.exe')) {
             "exists=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           } else {
             "exists=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
