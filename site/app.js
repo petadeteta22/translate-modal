@@ -22,6 +22,7 @@ const I18N = {
     hero_lead: "Traduz o que você digita no Discord, WhatsApp e Facebook ao apertar Enter. Para ler respostas, selecione o texto ou aperte F4.",
     cta_download: "Baixar para Windows",
     cta_how: "Como funciona",
+    hero_hint: "Extraia o ZIP e abra TranslateModal.exe · Se aparecer SmartScreen: Mais informações → Executar assim mesmo.",
     hero_meta: "Grátis · Sem conta · Sem chave de API · 67 MB",
     shot_caption: "Janela real do Translate Modal 1.2.0 com tradução ao vivo",
     alt_hero: "Janela real do Translate Modal 1.2.0 em português",
@@ -97,6 +98,7 @@ const I18N = {
     dl_discord: "Discord do Peta",
     dl_notice: "Link direto ainda não configurado. Enquanto isso, pegue o ZIP oficial direto no Discord do Peta.",
     dl_meta: "TranslateModal-win-x64.zip · Windows 10/11 · Sem instalador",
+    dl_source_warn: "No GitHub, baixe sempre em Releases (não clique em Code → Download ZIP — esse não tem o .exe).",
 
     trust_title: "Privacidade e SmartScreen",
     t1: "O texto traduzido vai para serviços online (Lara, Google ou MyMemory). Não traduza senhas nem dados bancários.",
@@ -118,6 +120,7 @@ const I18N = {
     a3: "Para continuar traduzindo enquanto você conversa sem ocupar a tela. Para encerrar de vez: Engrenagem → Fechar o programa, ou botão direito no ícone da bandeja → Sair.",
     q4: "Posso desligar só numa conversa em português?",
     a4: "Sim. Na própria janela há o botão Não traduzir nesta conversa, que salva a exceção por canal.",
+    footer_source: "Código-fonte (GitHub)",
     footer_contact: "Contato"
   },
   en: {
@@ -133,6 +136,7 @@ const I18N = {
     hero_lead: "Translates what you type in Discord, WhatsApp, and Facebook when you press Enter. Select text or hit F4 to read replies.",
     cta_download: "Download for Windows",
     cta_how: "How it works",
+    hero_hint: "Extract the ZIP and open TranslateModal.exe · If SmartScreen pops up: More info → Run anyway.",
     hero_meta: "Free · No account · No API key · 67 MB",
     shot_caption: "Actual Translate Modal 1.2.0 window with live translation",
     alt_hero: "Actual Translate Modal 1.2.0 window in English",
@@ -208,6 +212,7 @@ const I18N = {
     dl_discord: "Peta's Discord",
     dl_notice: "Direct download URL isn't wired up yet. Grab the official ZIP from Peta's Discord meanwhile.",
     dl_meta: "TranslateModal-win-x64.zip · Windows 10/11 · Portable",
+    dl_source_warn: "On GitHub, always grab the Releases ZIP (don't click Code → Download ZIP — it has no .exe).",
 
     trust_title: "Privacy & SmartScreen",
     t1: "Translated text goes to online services (Lara, Google, or MyMemory). Do not translate passwords or banking data.",
@@ -229,6 +234,7 @@ const I18N = {
     a3: "So it keeps translating in the background without taking screen space. Quit via Gear → Quit the program, or tray right-click → Quit.",
     q4: "Can I pause it in one specific chat?",
     a4: "Yes. Click Don't translate in this chat inside the window to save an exception for that channel.",
+    footer_source: "Source code (GitHub)",
     footer_contact: "Contact"
   },
   es: {
@@ -244,6 +250,7 @@ const I18N = {
     hero_lead: "Traduce lo que escribes en Discord, WhatsApp y Facebook al pulsar Enter. Selecciona texto o pulsa F4 para leer respuestas.",
     cta_download: "Descargar para Windows",
     cta_how: "Cómo funciona",
+    hero_hint: "Extrae el ZIP y abre TranslateModal.exe · Si sale SmartScreen: Más información → Ejecutar de todas formas.",
     hero_meta: "Gratis · Sin cuenta · Sin clave API · 67 MB",
     shot_caption: "Ventana real de Translate Modal 1.2.0 con traducción en vivo",
     alt_hero: "Ventana real de Translate Modal 1.2.0 en español",
@@ -319,6 +326,7 @@ const I18N = {
     dl_discord: "Discord de Peta",
     dl_notice: "Enlace directo aún sin configurar. Mientras tanto, consigue el ZIP oficial en el Discord de Peta.",
     dl_meta: "TranslateModal-win-x64.zip · Windows 10/11 · Portátil",
+    dl_source_warn: "En GitHub, descarga siempre desde Releases (no pulses Code → Download ZIP — no trae el .exe).",
 
     trust_title: "Privacidad y SmartScreen",
     t1: "El texto traducido va a servicios en línea (Lara, Google o MyMemory). No traduzcas contraseñas ni datos bancarios.",
@@ -340,6 +348,7 @@ const I18N = {
     a3: "Para seguir traduciendo sin ocupar pantalla. Para salir: Engranaje → Cerrar el programa, o bandeja → Salir.",
     q4: "¿Puedo pausarlo en un solo chat?",
     a4: "Sí. Pulsa No traducir en este chat para guardar la excepción de ese canal.",
+    footer_source: "Código fuente (GitHub)",
     footer_contact: "Contacto"
   },
   tr: {
@@ -355,6 +364,7 @@ const I18N = {
     hero_lead: "Discord, WhatsApp ve Facebook'ta Enter'a bastığında mesajını çevirip gönderir. Okumak için seç veya F4'e bas.",
     cta_download: "Windows için İndir",
     cta_how: "Nasıl çalışır",
+    hero_hint: "ZIP'i ayıkla ve TranslateModal.exe dosyasını aç · SmartScreen çıkarsa: Ek bilgi → Yine de çalıştır.",
     hero_meta: "Ücretsiz · Hesapsız · API anahtarsız · 67 MB",
     shot_caption: "Canlı çeviriyle gerçek Translate Modal 1.2.0 penceresi",
     alt_hero: "Türkçe gerçek Translate Modal 1.2.0 penceresi",
@@ -430,6 +440,7 @@ const I18N = {
     dl_discord: "Peta Discord",
     dl_notice: "Doğrudan indirme bağlantısı henüz eklenmedi. Şimdilik resmi ZIP'i Peta'nın Discord sunucusundan al.",
     dl_meta: "TranslateModal-win-x64.zip · Windows 10/11 · Taşınabilir",
+    dl_source_warn: "GitHub'da her zaman Releases ZIP'ini indir (Code → Download ZIP'e tıklama — içinde .exe yok).",
 
     trust_title: "Gizlilik ve SmartScreen",
     t1: "Çevrilen metin çevrimiçi hizmetlere (Lara, Google veya MyMemory) gider. Şifre veya banka bilgisi çevirme.",
@@ -451,6 +462,7 @@ const I18N = {
     a3: "Ekran kaplamadan çeviriye devam edebilmek için. Tamamen kapatmak için Çark → Programı kapat veya tepsi sağ tık → Çıkış.",
     q4: "Tek bir sohbette kapatabilir miyim?",
     a4: "Evet. Penceredeki Bu sohbette çevirme düğmesi o kanal için istisna kaydeder.",
+    footer_source: "Kaynak kod (GitHub)",
     footer_contact: "İletişim"
   }
 };

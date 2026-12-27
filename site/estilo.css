@@ -354,8 +354,16 @@ h1 span { display: block; }
 
 .link-quiet:hover { color: var(--ink); border-color: var(--ink); }
 
+.hero-hint {
+  margin-top: 14px;
+  max-width: 50ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 .hero-meta {
-  margin-top: 24px;
+  margin-top: 14px;
   font: 400 12px/1.5 var(--mono);
   color: var(--faint);
 }
@@ -937,6 +945,13 @@ kbd {
   margin-top: 16px;
   font: 400 12px/1.6 var(--mono);
   color: var(--faint);
+}
+
+.dl-hint {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .trust-block h3 {
